@@ -1,237 +1,152 @@
-✈️ Aviation MCP Server – End-to-End Flight Delay Prediction & Explanation System
+# Aviation MCP Server — Flight Delay Prediction and Explainable AI
 
-An end-to-end, production-style Data Engineering & ML system that predicts flight delays and explains WHY they occur, using MCP-style tool orchestration, a FastAPI backend service, and AWS EC2 cloud deployment.
+An end-to-end aviation analytics and machine learning project that predicts potential flight delays and provides contextual explanations through an MCP-style tool orchestration layer. The application combines Python data preparation, a trained machine learning model, a FastAPI backend, a Streamlit interface, and AWS EC2 deployment.
 
-This project demonstrates how to convert a notebook-level ML model into a real-world, always-on, explainable AI system.
+## Project overview
 
-🎯 Problem Statement
+Flight delays can be influenced by weather, airport congestion, schedules, and historical operating patterns. This project demonstrates a workflow that goes beyond a basic prediction by pairing a model output with supporting context from specialized analysis tools.
 
-Traditional ML systems only answer:
+The system is organized into four stages:
 
-“Will the flight be delayed?”
+1. **Data engineering:** Prepare historical flight data, handle missing values and duplicates, and engineer model features.
+2. **Machine learning:** Load a trained model and generate a flight-delay prediction.
+3. **MCP-style orchestration:** Route the prediction through tools for weather, airport congestion, and historical delay patterns.
+4. **API and user interface:** Expose prediction and explanation functionality through FastAPI and a Streamlit application.
 
-But real aviation systems require:
+## Key features
 
-“WHY is the flight delayed?”
+- Historical flight data cleaning and preparation.
+- Feature engineering for time, weather, and congestion-related inputs.
+- Trained machine learning model for flight-delay prediction.
+- Tool-based analysis for weather, airport congestion, and historical delay patterns.
+- Human-readable explanations that provide context for model predictions.
+- FastAPI backend that separates API endpoints from prediction and orchestration logic.
+- Streamlit interface for interacting with the flight-delay analysis workflow.
+- AWS EC2 deployment configuration for hosting the application.
 
-This project solves:
+## System architecture
 
-Prediction (ML)
+```text
+User
+  |
+  v
+Streamlit application
+  |
+  v
+FastAPI backend / MCP-style orchestration
+  |
+  +--> Flight delay prediction model
+  +--> Weather analysis tool
+  +--> Airport congestion analysis tool
+  +--> Historical delay pattern tool
+  |
+  v
+Prediction with contextual explanation
+```
 
-Explanation (MCP tools)
+## Technology stack
 
-Reliability (Backend service)
+| Area | Technologies |
+|---|---|
+| Programming | Python |
+| Data engineering | pandas, NumPy |
+| Machine learning | scikit-learn |
+| Backend API | FastAPI, Uvicorn |
+| Tool orchestration | Model Context Protocol (MCP)-style tools |
+| Frontend | Streamlit |
+| Cloud deployment | AWS EC2, Ubuntu, Elastic IP |
 
-Availability (AWS EC2)
+## Repository structure
 
-🚀 What I Built (A to Z)
-✅ Data Engineering & ETL
-
-Collected raw historical flight data
-
-Cleaned missing values & duplicates
-
-Feature engineering (time, weather, congestion)
-
-Prepared ML-ready dataset
-
-✅ Machine Learning
-
-Trained delay prediction model
-
-Evaluated performance
-
-Saved trained model (model.pkl)
-
-✅ MCP (Core Differentiator 🔥)
-
-Used MCP as an intelligent tool orchestration layer, not just monitoring.
-
-MCP Tools Created:
-
-Prediction Tool (ML + business rules)
-
-Weather Analysis Tool
-
-Airport Congestion Tool
-
-Historical Delay Pattern Tool
-
-Flow:
-
-ML predicts delay
-
-MCP selects relevant tools
-
-Tools analyze reasons
-
-MCP generates human-readable explanation
-
-⚙️ Backend Service (FastAPI)
-Why Backend Service?
-
-UI should not directly talk to ML logic
-
-MCP tools need orchestration
-
-Production systems need separation of concerns
-
-What Backend Does
-
-Loads ML model
-
-Triggers MCP tools
-
-Returns prediction + explanation
-
-Acts as bridge: UI ↔ ML ↔ MCP
-
-☁️ Why AWS EC2
-
-Local laptop = unreliable
-
-EC2 = 24/7 always-on server
-
-Production-like cloud environment
-
-Public access for real users
-
-🌐 Why Elastic IP
-
-EC2 public IP changes on restart
-
-Elastic IP provides:
-
-Fixed URL
-
-Stable frontend-backend communication
-
-Professional deployment
-
-🧠 System Architecture
-End User (Browser)
-        ↓
-Streamlit UI (Port 8501)
-        ↓
-FastAPI Backend Service (Port 8000)
-        ↓
-MCP Tool Orchestration
-        ├── ML Prediction Tool
-        ├── Weather Reasoning Tool
-        ├── Congestion Reasoning Tool
-        └── Historical Pattern Tool
-        ↓
-AWS EC2 (Elastic IP attached)
-
-🛠️ Tech Stack
-
-Python
-
-Pandas / NumPy (ETL)
-
-Scikit-learn\db (ML)
-
-FastAPI (Backend MCP server)
-
-Streamlit (Frontend UI)
-
-AWS EC2 (Ubuntu)
-
-Elastic IP
-
-📂 Project Structure
+```text
 aviation-mcp-server/
-│
-├── app.py                     # Streamlit UI
-├── mcp_server.py              # FastAPI MCP backend
-├── model.pkl                  # Trained ML model
+├── app.py
+├── mcp_server.py
+├── model.pkl
 ├── requirements.txt
 ├── cleaned_flight_data.csv
-│
 ├── notebooks/
 │   └── 01_data_cleaning.ipynb
-│
-├── training/
-│   └── model.py
-│
-└── README.md
+└── training/
+    └── model.py
+```
 
-▶️ Run Locally
-git clone https://github.com/<your-username>/aviation-mcp-server.git
+## Run locally
+
+### Prerequisites
+
+- Python 3.10+
+- pip
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/priyanshukannaujiya/aviation-mcp-server.git
 cd aviation-mcp-server
+```
 
-python -m venv venv
-source venv/bin/activate
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+```bash
+# Windows PowerShell
+.venv\\Scripts\\Activate.ps1
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
+### 4. Start the backend
+
+```bash
 uvicorn mcp_server:app --reload
+```
 
+### 5. Start the Streamlit application
+
+In a second terminal:
+
+```bash
 streamlit run app.py
+```
 
-☁️ AWS EC2 DEPLOYMENT (INTERVIEW GOLD 🥇)
-🔹 EC2 Setup
+The backend API documentation is available at http://localhost:8000/docs when the local API is running. The Streamlit interface is available at the local URL printed by Streamlit.
 
-Ubuntu EC2 instance
+## AWS EC2 deployment
 
-Security Group ports:
+The project includes deployment notes for running the FastAPI service on an Ubuntu EC2 instance. Configure security-group rules, the Python environment, and a process manager such as systemd according to your deployment requirements.
 
-22 → SSH
+Never commit AWS access keys, private keys, or other credentials. Use IAM roles or secure environment configuration where possible.
 
-8000 → Backend
+## Example use cases
 
-8501 → Streamlit
+- Flight delay prediction demonstrations.
+- Aviation data engineering and feature engineering practice.
+- Explainable machine learning workflows.
+- Tool orchestration with MCP concepts.
+- FastAPI deployment and cloud-hosted Python applications.
 
-🔹 EC2 Commands Used
-sudo apt update && sudo apt upgrade -y
-sudo apt install python3-pip python3-venv -y
+## Relevant search topics
 
-git clone https://github.com/<your-username>/aviation-mcp-server.git
-cd aviation-mcp-server
+Flight delay prediction, aviation analytics, explainable AI, machine learning, MCP server, Model Context Protocol, FastAPI, Streamlit, Python data engineering, AWS EC2, flight delay analysis, airport congestion, weather impact analysis.
 
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+## Author
 
-🔥 Backend as SYSTEMD Service (IMPORTANT)
-Create Service File
-sudo nano /etc/systemd/system/mcp_backend.service
+**Priyanshu Kannaujiya**  
+GitHub: https://github.com/priyanshukannaujiya
 
-[Unit]
-Description=MCP FastAPI Backend Service
-After=network.target
+## Repository
 
-[Service]
-User=ubuntu
-WorkingDirectory=/home/ubuntu/aviation-mcp-server
-ExecStart=/home/ubuntu/aviation-mcp-server/venv/bin/uvicorn mcp_server:app --host 0.0.0.0 --port 8000
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-
-Enable & Start
-sudo systemctl daemon-reload
-sudo systemctl enable mcp_backend
-sudo systemctl start mcp_backend
-sudo systemctl status mcp_backend
-
-🖥️ Run Streamlit in Background
-nohup streamlit run app.py \
---server.port 8501 \
---server.address 0.0.0.0 &
-
-🌐 Live Application (Deployed on AWS EC2)
-
-Streamlit UI (Live & Public):
-👉 http://13.62.216.124:8501/
-
-Backend API Documentation (FastAPI – MCP Server):
-👉 http://13.62.216.124:8000/docs
-
-The application is deployed on an AWS EC2 instance with an attached Elastic IP to ensure a stable and permanent endpoint.
-
-👤 Author
-
-Priyanshu Kannaujiya
-
-
+https://github.com/priyanshukannaujiya/aviation-mcp-server
